@@ -69,7 +69,7 @@ export default function App() {
       setIsSpeaking(true);
       window.speechSynthesis.speak(utterance);
     } else {
-        const callGemini = async (promptText) => {
+          const callGemini = async (promptText) => {
     if (!apiKey) {
       return `✨ [Demo Mode] សូមដាក់ API Key ក្នុង API Settings`;
     }
@@ -103,6 +103,12 @@ export default function App() {
     if (!storyIdea) return;
     setLoading(true);
     const engPrompt = await callGemini(`Translate this story idea into a short 10-word English visual image prompt only: ${storyIdea}`);
+    const cleanPrompt = encodeURIComponent(engPrompt.replace(/[^a-zA-Z0-9 ,]/g, '') || 'cinematic movie scene');
+    setGeneratedImage(`https://pollinations.ai{cleanPrompt}?width=800&height=450&nologo=true&seed=${Date.now()}`);
+    const res = await callGemini(`Write a 4-scene short movie script in Khmer with visual descriptions and character dialogue based on this idea: ${storyIdea}`);
+    setGeneratedScript(res);
+    setLoading(false);
+  };
     const cleanPrompt = encodeURIComponent(engPrompt.replace(/[^a-zA-Z0-9 ,]/g, '') || 'cinematic movie scene');
     setGeneratedImage(`https://pollinations.ai{cleanPrompt}?width=800&height=450&nologo=true&seed=${Date.now()}`);
     const res = await callGemini(`Write a 4-scene short movie script in Khmer with visual descriptions and character dialogue based on this idea: ${storyIdea}`);
