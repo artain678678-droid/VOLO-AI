@@ -158,4 +158,49 @@ export default function App() {
               <button onClick={handleGenerateStory} disabled={loading} className="bg-purple-600 hover:bg-purple-500 px-6 py-2.5 rounded-xl font-medium flex items-center gap-2"><Sparkles className="w-4 h-4" /> {loading ? 'កំពុងបង្កើត...' : 'បង្កើតរូបភាព និងសាច់រឿង'}</button>
             </div>
             {generatedScript && (
-              <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
+                   <div className="flex justify-between">
+                  <button onClick={() => setIsPlaying(!isPlaying)} className="bg-emerald-600 px-4 py-1.5 rounded-lg text-sm flex items-center gap-2"><Play className="w-4 h-4" /> {isPlaying ? 'ផ្អាក' : 'ចាក់មើល'}</button>
+                  <button onClick={() => setTimelineClips([...timelineClips, { id: Date.now(), name: `Scene ${timelineClips.length + 1}`, duration: '00:05', type: 'video' }])} className="bg-slate-800 px-3 py-1.5 rounded-lg text-xs flex items-center gap-1"><Plus className="w-3.5 h-3.5" /> បន្ថែមឈុត</button>
+                </div>
+                {timelineClips.map((c) => (
+                  <div key={c.id} className="bg-slate-950 border border-slate-800 p-3 rounded-xl flex justify-between items-center">
+                    <span className="text-sm">{c.name}</span>
+                    <button onClick={() => setTimelineClips(timelineClips.filter(x => x.id !== c.id))} className="text-slate-500 hover:text-red-400"><Trash2 className="w-4 h-4" /></button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'projects' && (
+          <div className="max-w-4xl space-y-6">
+            <h2 className="text-2xl font-bold flex items-center gap-2"><FolderKanban className="text-amber-400" /> My Saved Projects</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {projects.map((p) => (
+                <div key={p.id} className="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-2">
+                  <span className="text-xs px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">{p.type}</span>
+                  <h3 className="font-bold">{p.title}</h3>
+                  <p className="text-xs text-slate-400 line-clamp-3">{p.content}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </main>
+
+      {showSettings && (
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-md w-full space-y-4">
+            <h3 className="text-lg font-bold">API Settings (Google Gemini)</h3>
+            <input type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="AIzaSy..." className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white" />
+            <div className="flex justify-end gap-2">
+              <button onClick={() => setShowSettings(false)} className="px-4 py-2 rounded-xl text-sm text-slate-400">បិទ</button>
+              <button onClick={() => saveApiKey(apiKey)} className="bg-indigo-600 px-4 py-2 rounded-xl text-sm flex items-center gap-1"><Check className="w-4 h-4" /> រក្សាទុក</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
