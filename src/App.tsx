@@ -21,7 +21,7 @@ export default function App() {
     { id: 2, text: 'ដើរកាត់មាត់ទន្លេ នឹកដល់អនុស្សាវរីយ៍', action: 'Walking & Looking', img: '', video: '' }
   ]);
 
-  const [musicStyle, setMusicStyle] = useState('Khmer Ballad');
+  const [musicStyle] = useState('Khmer Ballad');
   const [audioUrl, setAudioUrl] = useState('');
   const [voiceEnabled, setVoiceEnabled] = useState(true);
 
@@ -32,7 +32,7 @@ export default function App() {
   const audioRef = useRef(null);
 
   const handleUploadCast = (e) => {
-    const file = e.target.files?.[0];
+    const file = e.target.files?.item(0);
     if (!file) return;
     const url = URL.createObjectURL(file);
     setCast([...cast, { id: Date.now(), name: charName || 'តួអង្គពិត', img: url, type: 'Real' }]);
@@ -127,7 +127,8 @@ export default function App() {
     const w = canvas.width;
     const h = canvas.height;
     const idx = Math.min(scenes.length - 1, Math.floor((pct / 100) * scenes.length));
-    const currentScene = scenes[idx] || scenes[0];
+    const currentScene = scenes.at(idx) || scenes.at(0);
+    const leadCast = cast.at(0);
 
     const grad = ctx.createLinearGradient(0, 0, w, h);
     grad.addColorStop(0, '#0f172a');
@@ -141,10 +142,10 @@ export default function App() {
     ctx.scale(zoom, zoom);
     ctx.translate(-w / 2, -h / 2);
 
-    if (cast[0]?.img) {
+    if (leadCast?.img) {
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      img.src = cast[0].img;
+      img.src = leadCast.img;
       if (img.complete) {
         ctx.drawImage(img, w * 0.25, h * 0.1, w * 0.5, h * 0.75);
       }
@@ -228,4 +229,3 @@ export default function App() {
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-3">
