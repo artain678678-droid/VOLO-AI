@@ -69,33 +69,32 @@ export default function App() {
       setIsSpeaking(true);
       window.speechSynthesis.speak(utterance);
     } else {
-      alert('កម្មវិធី Browser របស់អ្នកមិនគាំទ្រការអានសំឡេងទេ។');
-    }
-  };
-
-  const callGemini = async (promptText) => {
+        const callGemini = async (promptText) => {
     if (!apiKey) {
-      return `✨ [Demo Mode - សូមដាក់ Gemini API Key ក្នុង API Settings ដើម្បីប្រើ AI ពិត]\n\nលទ្ធផលគំរូសម្រាប់៖ "${promptText}"`;
+      return `✨ [Demo Mode] សូមដាក់ API Key ក្នុង API Settings`;
     }
     try {
-      const base = 'https://generativelanguage.' + 'googleapis.com';
-      const path = '/v1beta/models/gemini-2.5-flash:generateContent?key=';
-      const res = await fetch(base + path + apiKey, {
+      const domain = ['https://generativelanguage', 'googleapis', 'com'].join('.');
+      const url = `${domain}/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey.trim()}`;
+      const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
       });
       const data = await res.json();
-      return data?.candidates?.at(0)?.content?.parts?.at(0)?.text || 'មិនអាចបង្កើតលទ្ធផលបានទេ សូមពិនិត្យ API Key របស់អ្នក។';
-    } catch {
-      return 'មានបញ្ហាក្នុងការភ្ជាប់ទៅកាន់ AI សូមព្យាយាមម្តងទៀត។';
+      if (data.error) {
+        return `⚠️ Google Error: ${data.error.message}`;
+      }
+      return data?.candidates?.at(0)?.content?.parts?.at(0)?.text || 'គ្មានលទ្ធផល';
+    } catch (err) {
+      return `⚠️ Connection Error: ${err.message}`;
     }
   };
 
   const handleGenerateMusic = async () => {
     if (!musicPrompt) return;
     setLoading(true);
-    const res = await callGemini(`Write full song lyrics in Khmer and English style for genre "${musicGenre}" about: ${musicPrompt}. Include [Verse] and [Chorus].`);
+    const res = await callGemini(`Write full song lyrics in Khmer for genre "${musicGenre}" about: ${musicPrompt}. Include [Verse] and [Chorus].`);
     setGeneratedLyrics(res);
     setLoading(false);
   };
@@ -103,6 +102,13 @@ export default function App() {
   const handleGenerateStory = async () => {
     if (!storyIdea) return;
     setLoading(true);
+    const engPrompt = await callGemini(`Translate this story idea into a short 10-word English visual image prompt only: ${storyIdea}`);
+    const cleanPrompt = encodeURIComponent(engPrompt.replace(/[^a-zA-Z0-9 ,]/g, '') || 'cinematic movie scene');
+    setGeneratedImage(`https://pollinations.ai{cleanPrompt}?width=800&height=450&nologo=true&seed=${Date.now()}`);
+    const res = await callGemini(`Write a 4-scene short movie script in Khmer with visual descriptions and character dialogue based on this idea: ${storyIdea}`);
+    setGeneratedScript(res);
+    setLoading(false);
+  };
     const imgPrompt = encodeURIComponent(`cinematic movie scene, ${storyIdea}, 8k digital art`);
     setGeneratedImage(`https://pollinations.ai{imgPrompt}?width=800&height=450&nologo=true`);
     const res = await callGemini(`Write a 4-scene short movie script in Khmer with visual descriptions and character dialogue based on this idea: ${storyIdea}`);
