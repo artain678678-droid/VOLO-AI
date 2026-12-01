@@ -48,7 +48,7 @@ export default function App() {
       return `✨ [Demo Mode - សូមដាក់ Gemini API Key ក្នុង Settings ដើម្បីប្រើ AI ពិត]\n\nលទ្ធផលគំរូសម្រាប់៖ "${promptText}"\n\n[Verse 1]\nក្រោមពន្លឺភ្លើងរាត្រីដ៏សែនស្ងប់ស្ងាត់\nបេះដូងរសាត់នឹកដល់រឿងរ៉ាវកន្លង...\n\n[Chorus]\nបង្កើតស្នាដៃថ្មីជាមួយ VOLO AI\nផលិតចម្រៀង និងសាច់រឿងដោយសេរី!`;
     }
     try {
-      const res = await fetch(`https://googleapis.com{apiKey}`, {
+      return data?.candidates?.at(0)?.content?.parts?.at(0)?.text || 'មិនអាចបង្កើតលទ្ធផលបានទេ សូមពិនិត្យ API Key របស់អ្នក។';
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
