@@ -69,7 +69,10 @@ export default function App() {
       setIsSpeaking(true);
       window.speechSynthesis.speak(utterance);
     } else {
-          const callGemini = async (promptText) => {
+                alert('Browser មិនគាំទ្រសំឡេង');
+    }
+  };
+  const callGemini = async (promptText) => {
     if (!apiKey) {
       return `✨ [Demo Mode] សូមដាក់ API Key ក្នុង API Settings`;
     }
@@ -79,7 +82,7 @@ export default function App() {
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] }))
       });
       const data = await res.json();
       if (data.error) {
