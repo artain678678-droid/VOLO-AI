@@ -172,10 +172,9 @@ export default function App() {
                   <span className="text-sm font-medium text-indigo-400 flex items-center gap-2"><Volume2 className="w-4 h-4" /> លទ្ធផលបទចម្រៀង ({musicGenre})</span>
                   <div className="flex gap-2">
                     <button onClick={() => speakText(generatedLyrics)} className="text-xs bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/30 px-3 py-1.5 rounded-lg flex items-center gap-1">
-                      {isSpeaking ? <Square className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />} {isSpeaking ? 'បញ្ឈប់សំឡេង' : 'ស្តាប់ AI អាន'}
+                      {isSpeaking ? <Psuse className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />} {isSpeaking ? 'បញ្ឈប់សំឡេង' : 'ស្តាប់ AI អាន'}
                     </button>
                     <button onClick={() => downloadText('VOLO-Song-Lyrics', generatedLyrics)} className="text-xs bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600/30 px-3 py-1.5 rounded-lg flex items-center gap-1">
-                                          <button onClick={() => downloadText('VOLO-Song-Lyrics', generatedLyrics)} className="text-xs bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600/30 px-3 py-1.5 rounded-lg flex items-center gap-1">
                       <Download className="w-3.5 h-3.5" /> ទាញយក
                     </button>
                     <button onClick={() => saveProject(musicPrompt.slice(0, 25) || 'New Song', 'Music', generatedLyrics)} className="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg">រក្សាទុក</button>
